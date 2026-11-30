@@ -1,50 +1,80 @@
-# Notara Mobile: Cross-Platform Notes App
+<p align="center">
+  <img src=".github/cover.jpg" alt="Notara Mobile: notes, neatly organized" width="100%">
+</p>
 
-A React Native (Expo) app for writing, organizing, and finding notes. It works on Android and iPhone, and all data is saved in a **SQLite** database on the phone, so it works offline.
+# Notara Mobile
 
-**Course:** M096-ITWM106  **Team Notara:** Alpuerto · Pabellosa · Padolina
+A notes app for Android and iPhone that works offline.
+
+<p>
+  <img src="https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React Native">
+  <img src="https://img.shields.io/badge/Expo-000020?style=for-the-badge&logo=expo&logoColor=white" alt="Expo">
+  <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111111" alt="JavaScript">
+  <img src="https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android">
+  <img src="https://img.shields.io/badge/iOS-000000?style=for-the-badge&logo=apple&logoColor=white" alt="iOS">
+</p>
+
+## About
+
+Notara Mobile is the phone version of Notara. You can write notes, sort them into categories, and find them again quickly. All notes are saved in a SQLite database on the phone, so the app works without an internet connection.
+
+**Developer:** Kurt Uzl Alpuerto
 
 ## Features
-- **CRUD for notes:** create, view, edit, and delete (with a confirmation before deleting)
-- **CRUD for categories:** add, rename, change the icon, and delete. Deleting a category keeps its notes as uncategorized.
-- **Pin** important notes and choose from **8 colors**
-- **Search** by title or content. **Filter** by category, color, pinned, or archived.
-- **Archive** old notes and restore them later
-- **Quick actions:** press and hold a note to pin, archive, edit, or delete it
-- **Checklists** in notes: `- [ ] task`, `- [x] done`, `- bullet`, `# heading`
 
-## Project structure
-| Folder / file | What it does |
+- **Notes:** create, view, edit, and delete notes. The app asks for confirmation before deleting.
+- **Categories:** add, rename, change the icon, and delete categories. When a category is deleted, its notes become uncategorized.
+- **Pin and color:** pin important notes and choose from 8 colors.
+- **Search and filter:** search by title or content, and filter by category, color, pinned, or archived.
+- **Archive:** move old notes out of the way and restore them later.
+- **Quick actions:** press and hold a note to pin, archive, edit, or delete it.
+- **Checklists:** type `- [ ] task`, `- [x] done`, `- bullet`, or `# heading` inside a note.
+
+## Tech Stack
+
+| Part | Tools |
 |---|---|
-| `src/app/_layout.js` | Opens the SQLite database and sets up the screens (Expo Router) |
-| `src/app/index.js` | **Home screen**: list, search, filters, pinned section, quick actions |
-| `src/app/note/[id].js` | **Note Editor**: `/note/new` creates a note, `/note/5` edits note 5 |
-| `src/app/categories.js` | **Categories screen**: add, rename, and delete categories |
-| `src/db/database.js` | All SQLite code: tables, sample data, and CRUD functions |
-| `src/components/` | NoteCard, Chip, ConfirmDialog, ActionSheet, Toast |
-| `src/lib/` | Colors (theme), text helpers, toast messages |
+| Framework | React Native with Expo |
+| Navigation | Expo Router |
+| Database | SQLite on the phone (`expo-sqlite`) |
 
-## Database (SQLite, file `notara.db`)
-- `categories` (id, name, icon, created_at)
-- `notes` (id, title, content, category_id → categories, color, is_pinned, is_archived, created_at, updated_at)
+## Getting Started
 
-The tables and sample notes are created automatically the first time the app opens.
+### Requirements
 
-## How to run
-1. Install **Node.js** (LTS) and the **Expo Go** app on your phone (Play Store or App Store).
-2. In this folder, run:
-   ```bash
-   npm install
-   npx expo start
-   ```
-3. Scan the QR code with Expo Go (Android) or the Camera app (iPhone). Your phone and computer must be on the same Wi-Fi.
+- Node.js (LTS version)
+- The **Expo Go** app on your phone, from the Play Store or App Store
 
-Other options:
-- `npx expo start --android` opens the app in an Android emulator (needs Android Studio).
+### Setup
+
+```bash
+npm install
+npx expo start
+```
+
+Scan the QR code with Expo Go (Android) or the Camera app (iPhone). Your phone and computer must be on the same Wi-Fi network.
+
+Other ways to open the app:
+
+- `npx expo start --android` opens it in an Android emulator (needs Android Studio).
 - `npx expo start --web` opens it in the browser.
 
-## Checks
-```bash
-npx expo lint      # code style check
-npx expo-doctor    # checks the Expo setup
-```
+## Project Structure
+
+| File or folder | Purpose |
+|---|---|
+| `src/app/_layout.js` | Opens the database and sets up the screens |
+| `src/app/index.js` | Home screen: note list, search, filters, and pinned notes |
+| `src/app/note/[id].js` | Note editor for new and existing notes |
+| `src/app/categories.js` | Categories screen |
+| `src/db/database.js` | Tables, sample data, and all database functions |
+| `src/components/` | Note card, chips, dialogs, and messages |
+| `src/lib/` | Colors, text helpers, and message helpers |
+
+## Database
+
+The app creates the database file `notara.db` and its sample notes the first time it opens.
+
+- `categories`: id, name, icon, created_at
+- `notes`: id, title, content, category_id, color, is_pinned, is_archived, created_at, updated_at

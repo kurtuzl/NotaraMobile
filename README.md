@@ -17,7 +17,13 @@ A notes app for Android and iPhone that works offline.
 
 ## About
 
-Notara Mobile is the phone version of Notara. You can write notes, sort them into categories, and find them again quickly. All notes are saved in a SQLite database on the phone, so the app works without an internet connection.
+Notara Mobile is the phone version of Notara, and I built it on my own.
+
+I wanted the same simple notes app on the phone, since that is where most of us write quick notes. I also wanted it to work anywhere, even without internet. So all notes are saved in a SQLite database on the phone itself.
+
+The app works on both Android and iPhone. You can write notes, sort them into categories, give them colors, and pin the important ones. To keep things quick, you can press and hold a note to pin, archive, edit, or delete it without opening it. Checklists inside notes also make it useful for to-do lists and study plans.
+
+Building it was a good way for me to learn how to design for a small screen and how to save data directly on a device.
 
 **Developer:** Kurt Uzl Alpuerto
 
